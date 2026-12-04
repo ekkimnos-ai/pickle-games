@@ -2,7 +2,8 @@
 
 도넛 매치 퍼즐 프로토타입 모음 (GitHub Pages로 실행).
 
-- v7 (최신): https://ekkimnos-ai.github.io/pickle-games/donut/v7/
+- v8 (최신): https://ekkimnos-ai.github.io/pickle-games/donut/v8/
+- v7: https://ekkimnos-ai.github.io/pickle-games/donut/v7/
 - v6: https://ekkimnos-ai.github.io/pickle-games/donut/v6/
 - v5: https://ekkimnos-ai.github.io/pickle-games/donut/v5/
 - v4: https://ekkimnos-ai.github.io/pickle-games/donut/v4/
