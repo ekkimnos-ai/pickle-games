@@ -3477,7 +3477,7 @@ function showResult(win){
     if(G.stage%3===0) gain.push('줄무늬+1');
     if(G.stage%5===0) gain.push('폭탄+1');
     const lpBonus=(G.lpUsed||0)*150;
-    const bonus=120+G.stage*20+lpBonus;
+    const bonus=120+G.stage*20;
     $('#resultPanel').innerHTML=`
       <div class="rpHead">${isLast?'스테이지 20 완성!':`스테이지 ${G.stage} 성공!`}</div>
       <div class="rpStars">${[1,2,3].map(i=>`<span class="bigStar" data-i="${i}">★</span>`).join('')}</div>
