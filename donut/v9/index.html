@@ -785,8 +785,8 @@ function audioInit(){
     AK.master=AK.ctx.createGain(); AK.master.gain.value=2.8;
     AK.comp=AK.ctx.createDynamicsCompressor();
     try{
-      AK.comp.threshold.value=-10; AK.comp.knee.value=4; AK.comp.ratio.value=10;
-      AK.comp.attack.value=0.002; AK.comp.release.value=0.12;
+      AK.comp.threshold.value=-3; AK.comp.knee.value=3; AK.comp.ratio.value=8;
+      AK.comp.attack.value=0.001; AK.comp.release.value=0.12;
     }catch(e){}
     AK.master.connect(AK.comp); AK.comp.connect(AK.ctx.destination);
     AK.bgm=AK.ctx.createGain(); AK.bgm.gain.value=0.0001; AK.bgm.connect(AK.master);
@@ -3753,6 +3753,10 @@ window.__donut={
       goals:G.goals.map(g=>({...g})),weekly:{...save.weekly},errors:window.__errs||[]};
   },
   dims(){ return {cols:COLS,rows:ROWS,cell:CELL,bw:BW,bh:BH,wrap:wrapEl.style.width+'x'+wrapEl.style.height}; },
+  peak(ms){ return new Promise(res=>{ if(!AK.ctx) return res(-1); const a=AK.ctx.createAnalyser(); a.fftSize=2048;
+    AK.comp.connect(a); const buf=new Float32Array(a.fftSize); let mx=0; const t0=performance.now();
+    const iv=setInterval(()=>{ a.getFloatTimeDomainData(buf); for(let i=0;i<buf.length;i++) mx=Math.max(mx,Math.abs(buf[i]));
+      if(performance.now()-t0>(ms||800)){ clearInterval(iv); try{ AK.comp.disconnect(a); }catch(e){} res(Math.round(mx*1000)/1000); } },20); }); },
   gridInfo(){ return board.map(row=>row.map(t=>t?{color:t.color,special:t.special||null,box:!!t.box,oven:!!t.oven,hp:t.hp,growth:t.growth}:null)); },
   grid(){
     return board.map(row=>row.map(t=>{
