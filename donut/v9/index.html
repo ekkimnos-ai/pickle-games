@@ -3243,7 +3243,7 @@ function renderPause(){
       <button class="btnGhost" id="btnRestart">처음부터</button>
     </div>
     <button class="btnGhost" id="btnPauseWorld">월드맵으로</button>
-    <div class="verLine">도넛 3매치 v9 · 1막 20판 · 음량 +30% · BGM 3곡</div>`;
+    <div class="verLine">도넛 3매치 v9 · 1막 20판 · 음량 200% · BGM 3곡</div>`;
   $('#btnClosePause').addEventListener('click',closePause);
   $('#btnResume').addEventListener('click',closePause);
   $('#btnRestart').addEventListener('click',()=>{ $('#ovPause').classList.remove('show'); G.paused=false; startStage(G.stage); });
@@ -3298,7 +3298,7 @@ function renderSettings(){
       <div><div class="tl">효과음 (SFX)</div><div class="ts">${save.sfx?'켜짐 · 터지는 소리':'꺼짐'}</div></div>
       <button class="sw ${save.sfx?'on':''}" id="setSfx" aria-label="효과음 켜기/끄기"></button>
     </div>
-    <div class="setRow"><div><div class="tl">전체 음량</div><div class="ts">v7보다 150% · 리미터로 찌그러짐 방지</div></div><span style="font-size:19px">🔊</span></div>
+    <div class="setRow"><div><div class="tl">전체 음량</div><div class="ts">v8보다 200% · 리미터로 찌그러짐 방지</div></div><span style="font-size:19px">🔊</span></div>
     <button class="btnPrimary" id="btnCloseSettings2">닫기</button>
     <div class="verLine">도넛 3매치 v9 · 1막 20판 · BGM 3곡</div>`;
   $('#btnCloseSettings').addEventListener('click',()=>$('#ovSettings').classList.remove('show'));
